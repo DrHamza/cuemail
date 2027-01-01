@@ -10,6 +10,10 @@ students_data.js
 # Raw root JSON files (api/_students.json is used instead)
 كلية الدراسات العليا للتربية_*.json
 
+# Heavy unused raw logo sources (keep only web-optimized webm, mp4, web.png)
+logo/hamza-gold-logo-anim-hq.gif
+logo/hamza-gold-logo-static.png
+
 # Temporary & Log files
 *.log
 *.tmp

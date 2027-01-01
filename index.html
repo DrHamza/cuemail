@@ -500,15 +500,79 @@
             background: #e9ecef;
         }
 
-        /* Footer */
+        /* Footer - Unified Signature Bar */
         footer {
             text-align: center;
-            padding: 25px 20px;
-            color: var(--text-muted);
-            font-size: 0.88rem;
+            padding: 18px 20px 20px;
+            color: #dbe4f3;
+            font-size: 0.9rem;
             margin-top: auto;
-            border-top: 1px solid #e5e9f0;
-            background: white;
+            border-top: 2px solid rgba(212, 163, 89, 0.55);
+            background-color: #102943;
+            box-shadow: 0 -4px 20px rgba(15, 48, 90, 0.12);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .footer-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-univ {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: rgba(219, 228, 243, 0.82);
+            letter-spacing: 0.1px;
+        }
+
+        .footer-signature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .sig-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #f3f7fc;
+        }
+
+        .sig-rights {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e8cfa0;
+        }
+
+        .sig-logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 4px;
+        }
+
+        .brand-logo-video,
+        .brand-logo-fallback,
+        .brand-logo-print {
+            height: 46px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        .brand-logo-print {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-logo-video { display: none; }
+            .brand-logo-print { display: block; }
         }
 
         /* Animations */
@@ -549,13 +613,42 @@
             .result-header { flex-direction: column; align-items: flex-start; }
             .result-footer { flex-direction: column; align-items: stretch; }
             .btn-portal, .btn-print { justify-content: center; }
+            .footer-signature { flex-direction: column; gap: 6px; }
+            .brand-logo-video, .brand-logo-fallback, .brand-logo-print { height: 42px; }
         }
 
         @media print {
-            header, .search-card, footer, .result-footer, .cred-actions { display: none !important; }
-            body { background: white !important; }
-            main { margin: 0 !important; max-width: 100% !important; }
+            header, .search-card, .result-footer, .cred-actions { display: none !important; }
+            body {
+                background: white !important;
+                min-height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            main {
+                flex: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
             .result-card { box-shadow: none !important; border: 1px solid #ccc !important; display: block !important; }
+            footer {
+                display: block !important;
+                margin-top: 20px !important;
+                padding: 16px 20px !important;
+                background-color: #102943 !important;
+                color: #dbe4f3 !important;
+                border-top: 2px solid #d4a359 !important;
+                border-radius: 12px !important;
+                box-shadow: none !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .footer-signature { flex-direction: row !important; gap: 14px !important; }
+            .brand-logo-video { display: none !important; }
+            .brand-logo-print { display: block !important; height: 42px !important; }
         }
     </style>
 </head>
@@ -687,7 +780,21 @@
 
     <!-- Footer -->
     <footer>
-        <p>جامعة القاهرة - كلية الدراسات العليا للتربية © 2026. جميع الحقوق محفوظة.</p>
+        <div class="footer-inner">
+            <p class="footer-univ">جامعة القاهرة - كلية الدراسات العليا للتربية</p>
+            <div class="footer-signature">
+                <span class="sig-label">إعداد وتصميم وتنفيذ</span>
+                <span class="sig-logo-wrap">
+                    <video class="brand-logo-video" autoplay loop muted playsinline poster="logo/hamza-gold-logo-web.png" aria-label="د. حمزة القصبي">
+                        <source src="logo/hamza-gold-logo-anim.webm" type="video/webm">
+                        <source src="logo/hamza-gold-logo-anim-navy.mp4" type="video/mp4">
+                        <img src="logo/hamza-gold-logo-web.png" alt="د. حمزة القصبي" class="brand-logo-fallback">
+                    </video>
+                    <img src="logo/hamza-gold-logo-web.png" alt="د. حمزة القصبي" class="brand-logo-print">
+                </span>
+                <span class="sig-rights">جميع الحقوق محفوظة © 2027</span>
+            </div>
+        </div>
     </footer>
 
     <!-- Toast Notification -->

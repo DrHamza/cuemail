@@ -13,6 +13,9 @@ const MIME_TYPES = {
     '.js': 'application/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
+    '.webm': 'video/webm',
+    '.mp4': 'video/mp4',
+    '.gif': 'image/gif',
     '.ico': 'image/x-icon'
 };
 
